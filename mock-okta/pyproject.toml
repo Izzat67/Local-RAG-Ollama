@@ -8,3 +8,8 @@ dependencies = [
     "pyjwt[crypto]>=2.15.1",
     "python-dotenv>=1.2.4",
 ]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "mockokta.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
