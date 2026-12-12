@@ -62,7 +62,9 @@ class DocumentListView(APIView):
     parser_classes = [MultiPartParser]
 
     def get(self, request):
-        return Response(DocumentSerializer(visible_documents(request), many=True).data)
+        documents = visible_documents(request)
+        context = {"request": request}
+        return Response(DocumentSerializer(documents, many=True, context=context).data)
 
     def post(self, request):
         upload = checked_pdf(request.FILES.get("file"))
@@ -75,7 +77,8 @@ class DocumentListView(APIView):
                 target.write(chunk)
         document.save()
         ingest.start_ingest(document.id)
-        return Response(DocumentSerializer(document).data, status=202)
+        serializer = DocumentSerializer(document, context={"request": request})
+        return Response(serializer.data, status=202)
 
 
 class DocumentDetailView(APIView):

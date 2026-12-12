@@ -252,7 +252,10 @@ def revoke(request):
         if claims:
             RevokedAccessToken.objects.get_or_create(jti=claims["jti"])
     # RFC 7009: succeed even when the token is unknown.
-    return HttpResponse()
+    response = HttpResponse()
+    # Like Okta: an empty reply has no type. oidc-client-ts rejects one labelled text/html.
+    del response["Content-Type"]
+    return response
 
 
 @csrf_exempt

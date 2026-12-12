@@ -163,7 +163,8 @@ def main():
             not introspect(http, renewed["refresh_token"])["active"],
         )
 
-        http.post("/v1/revoke", data={"client_id": CLIENT_ID, "token": renewed["access_token"]})
+        reply = http.post("/v1/revoke", data={"client_id": CLIENT_ID, "token": renewed["access_token"]})
+        check("revoke reply has no content type", "content-type" not in reply.headers)
         check("revoked access token is inactive", not introspect(http, renewed["access_token"])["active"])
         revoked = http.get("/v1/userinfo", headers=bearer(renewed["access_token"]))
         check("userinfo refuses a revoked token", revoked.status_code == 401)

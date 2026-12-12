@@ -3,7 +3,7 @@
 Upload PDFs and ask questions about them. Answers cite the filename and page.
 Everything runs on your machine. Sign-in uses a mock Okta server (dev only).
 
-The build follows [PLAN.md](PLAN.md). The services don't exist yet.
+The build follows [PLAN.md](PLAN.md). Start everything with `npm run dev`, then open http://localhost:5173.
 
 ## Prerequisites
 
