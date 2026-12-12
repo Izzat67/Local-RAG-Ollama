@@ -1,0 +1,10 @@
+{
+  "name": "local-rag",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --names setup \"echo Services are added in later phases\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,25 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[manifest]
+members = [
+    "backend",
+    "local-rag",
+    "mock-okta",
+]
+
+[[package]]
+name = "backend"
+version = "0.1.0"
+source = { virtual = "backend" }
+
+[[package]]
+name = "local-rag"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "mock-okta"
+version = "0.1.0"
+source = { virtual = "mock-okta" }
