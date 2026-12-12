@@ -12,3 +12,5 @@ uv run python scripts/okta_smoke.py          # in a second terminal
 - Users: `alice@example.com` (Admins), `bob@example.com`, `carol@example.com` (Users)
 - Password: `MOCK_OKTA_DEV_PASSWORD` in `.env`
 - The signing key is created in `var/` on first run. Deleting it makes a new one.
+
+Tests, from this folder: `uv run pytest`.

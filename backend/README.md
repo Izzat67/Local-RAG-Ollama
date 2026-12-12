@@ -26,3 +26,7 @@ Users in a group listed in `ADMIN_GROUPS` are admins.
 uv run python scripts/sample_pdf.py backend/var/samples
 uv run python backend/manage.py rag_try backend/var/samples/handbook.pdf "How many days of annual leave do I get?"
 ```
+
+## Tests
+
+From this folder: `uv run pytest`. Ollama is faked.
