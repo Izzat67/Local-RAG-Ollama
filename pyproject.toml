@@ -11,3 +11,8 @@ dependencies = []
 
 [tool.uv.workspace]
 members = ["mock-okta", "backend"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+]
