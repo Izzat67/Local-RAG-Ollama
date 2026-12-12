@@ -17,6 +17,7 @@ foreach ($tool in 'uv', 'npm') {
 Invoke-Step 'Python packages' { uv sync --all-packages }
 Invoke-Step 'Root npm packages' { npm install }
 Invoke-Step 'Mock Okta database' { uv run python mock-okta/manage.py migrate --verbosity 0 }
+Invoke-Step 'Backend database' { uv run python backend/manage.py migrate --verbosity 0 }
 if (Test-Path 'frontend/package.json') {
     Invoke-Step 'Frontend npm packages' { npm install --prefix frontend }
 }

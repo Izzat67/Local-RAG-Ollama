@@ -2,7 +2,7 @@
   "name": "local-rag",
   "private": true,
   "scripts": {
-    "dev": "concurrently --names okta \"uv run python mock-okta/manage.py runserver 127.0.0.1:9000\""
+    "dev": "concurrently --names okta,api \"uv run python mock-okta/manage.py runserver 127.0.0.1:9000\" \"uv run python backend/manage.py runserver 127.0.0.1:8000\""
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
